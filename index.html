@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sofia's Laundry 🌤</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Sofia's Laundry 🌤</h1>
+      <p class="subtitle">Cepat, bersih, wangi!</p>
+    </header>
+
+    <section class="app">
+      <form id="orderForm" class="form">
+        <div class="row">
+          <label for="name">Nama</label>
+          <input id="name" name="name" type="text" placeholder="Nama pelanggan" required>
+        </div>
+
+        <div class="row">
+          <label for="phone">No. Telepon</label>
+          <input id="phone" name="phone" type="tel" placeholder="Nomor telepon" required>
+        </div>
+
+        <div class="row">
+          <label for="address">Alamat</label>
+          <input id="address" name="address" type="text" placeholder="Alamat" required>
+        </div>
+
+        <div class="row inline">
+          <div>
+            <label for="kg">Berat (kg)</label>
+            <input id="kg" name="kg" type="number" min="0" step="0.1" value="1" required>
+          </div>
+
+          <div>
+            <label for="package">Paket</label>
+            <select id="package" name="package">
+              <option value="standard">Standard (3 hari) — 6.000 / kg</option>
+              <option value="express">Express (2 hari) — 7.000 / kg</option>
+              <option value="premium">Premium (24 jam) — 8.000 / kg</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Opsi tambahan</label>
+          <div class="options">
+            <label class="opt"><input type="checkbox" id="ironing" /> Setrika (+ Rp 1.000/kg)</label>
+            <label class="opt"><input type="checkbox" id="pickup" /> Pick up & Delivery (+ Rp 5.000)</label>
+          </div>
+        </div>
+
+        <div class="row calc">
+          <button type="button" id="calculate" class="btn primary">Hitung Harga</button>
+          <div id="pricePreview" class="price preview">Total: —</div>
+        </div>
+
+        <div class="row buttons">
+          <button type="button" id="generateNota" class="btn generate">Generate Nota</button>
+          <button type="reset" id="clear" class="btn ghost">Reset</button>
+        </div>
+      </form>
+
+      <aside id="receiptWrap" class="receipt hidden" aria-hidden="true">
+        <div id="receipt" class="receipt card">
+          <div class="receipt header">
+            <h2>Nota Laundry</h2>
+            <div class="meta">
+              <span id="orderId">#000</span>
+              <span id="orderDate">—</span>
+            </div>
+          </div>
+
+          <div class="receipt body">
+            <p><strong id="rName">Nama:</strong></p>
+            <p id="rAddress"></p>
+            <hr />
+            <div class="line"><span>Jenis Paket</span><span id="rPackage">—</span></div>
+            <div class="line"><span>Berat</span><span id="rKg">— kg</span></div>
+            <div class="line"><span>Harga / kg</span><span id="rPricePerKg">—</span></div>
+            <div class="line"><span>Opsi tambahan</span><span id="rExtras">—</span></div>
+            <hr />
+            <div class="line total"><span>Total</span><span id="rTotal"></span></div>
+          </div>
+
+          <div class="receipt footer">
+            <button id="printBtn" class="btn primary">Print Receipt</button>
+            <button id="closeReceipt" class="btn ghost">Close</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
